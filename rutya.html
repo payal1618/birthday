@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Rutya 💜</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #e6d9ff, #ffffff);
+      color: #4b3b63;
+      text-align: center;
+      overflow-x: hidden;
+    }
+    section {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 40px 20px;
+      animation: fadeIn 2s ease;
+    }
+    h1, h2 {
+      font-family: 'Playfair Display', serif;
+    }
+    h1 {
+      font-size: 2.8rem;
+      margin-bottom: 20px;
+    }
+    p {
+      max-width: 700px;
+      font-size: 1.1rem;
+      line-height: 1.8;
+      margin-bottom: 20px;
+    }
+    button {
+      padding: 12px 28px;
+      border: none;
+      border-radius: 30px;
+      background: #b79cff;
+      color: white;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover { background: #9d7ce6; }
+
+    /* Gallery */
+    .gallery img {
+      width: 260px;
+      height: 340px;
+      object-fit: cover;
+      border-radius: 18px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+      margin-bottom: 15px;
+      animation: zoomIn 1.5s ease;
+    }
+    .note {
+      font-style: italic;
+      color: #5f4b8b;
+    }
+
+    /* Birthday */
+    .birthday h1 {
+      font-size: 3.2rem;
+      color: #6a4fb3;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes zoomIn {
+      from { transform: scale(0.8); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+<section id="intro">
+  <h1>Hey Rutya 💜</h1>
+  <p>This is not just a website…<br>It’s a small piece of my heart, made only for you.</p>
+  <button onclick="nextSection()">Tap to begin ✨</button>
+</section>
+
+<section class="gallery" id="gallery" style="display:none;">
+  <img id="photo" src="images/1.jpg" alt="memory">
+  <p class="note" id="note"></p>
+  <button onclick="nextPhoto()">Next 💜</button>
+</section>
+
+<section class="birthday" id="birthday" style="display:none;">
+  <h1>🎉 Happy Birthday Rutvik 🎉</h1>
+  <h2>18 • 12 • 2003</h2>
+  <p>May your life be filled with love, success, and endless smiles. I’m always with you 🤍</p>
+  <p><strong>I love you, Rutya 💜</strong></p>
+</section>
+
+<audio id="music" src="music.mp3"></audio>
+
+<script>
+  const photos = [
+    "images/1.jpg",
+    "images/2.jpg",
+    "images/3.jpg",
+    "images/4.jpg",
+    "images/5.jpg",
+    "images/6.jpg",
+    "images/7.jpg",
+    "images/8.jpg",
+    "images/9.jpg",
+    "images/10.jpg"
+  ];
+
+  const notes = [
+    "The moment our story quietly began…",
+    "Your smile makes everything feel lighter 💜",
+    "With you, simple moments become special.",
+    "I feel safe and calm with you 🤍",
+    "No filters needed, our bond is beautiful.",
+    "Every time I see you, I smile.",
+    "You understand my silence too 💜",
+    "Laughs, talks, memories — all with you.",
+    "Through every phase, I choose you.",
+    "This isn’t just a picture, it’s my favorite feeling — YOU 💜"
+  ];
+
+  let index = 0;
+
+  function nextSection() {
+    document.getElementById('intro').style.display = 'none';
+    document.getElementById('gallery').style.display = 'flex';
+    document.getElementById('music').play();
+    showPhoto();
+  }
+
+  function showPhoto() {
+    document.getElementById('photo').src = photos[index];
+    document.getElementById('note').innerText = notes[index];
+  }
+
+  function nextPhoto() {
+    index++;
+    if (index < photos.length) {
+      showPhoto();
+    } else {
+      document.getElementById('gallery').style.display = 'none';
+      document.getElementById('birthday').style.display = 'flex';
+    }
+  }
+</script>
+
+</body>
+</html>
